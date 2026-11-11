@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SphereCalib – Calibration</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>SphereCalib</h1>
+  <nav><a href="/" class="active">Calibration</a><a href="/settings">Settings</a></nav>
+  <span class="conn" id="connInfo">No data loaded</span>
+</header>
+
+<main class="layout">
+  <div class="col">
+    <section class="card">
+      <h2>Measurement data</h2>
+      <div class="row">
+        <button id="btnRead" class="primary">Read data from robot</button>
+        <button id="btnDemo" title="Generate synthetic touches to try the application">Demo data</button>
+      </div>
+      <dl class="kv" id="dataSummary"></dl>
+      <ul class="warnings" id="dataWarnings"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Calculation</h2>
+      <label>Approximate sphere centre in wobj0 (mm)</label>
+      <div class="xyz" id="approx">
+        <input type="number" step="0.1" data-i="0" aria-label="X">
+        <input type="number" step="0.1" data-i="1" aria-label="Y">
+        <input type="number" step="0.1" data-i="2" aria-label="Z">
+      </div>
+
+      <label>Mode</label>
+      <div class="modes">
+        <label class="inline"><input type="radio" name="mode" value="locate">
+          Locate sphere centre<small>with the current probe TCP (uses pProbe_A)</small></label>
+        <label class="inline"><input type="radio" name="mode" value="tcp">
+          Correct probe TCP<small>sphere centre known exactly (uses pTool0_A)</small></label>
+        <label class="inline"><input type="radio" name="mode" value="both">
+          Fit centre and TCP together<small>no prior centre needed; needs varied orientations</small></label>
+      </div>
+
+      <div id="knownBox">
+        <label>Known sphere centre in wobj0 (mm) <span class="muted" id="knownHint"></span></label>
+        <div class="xyz" id="known">
+          <input type="number" step="0.001" data-i="0" aria-label="X">
+          <input type="number" step="0.001" data-i="1" aria-label="Y">
+          <input type="number" step="0.001" data-i="2" aria-label="Z">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Stylus ball diameter (mm)</label>
+          <input type="number" id="tipD" step="0.01" min="0">
+        </div>
+        <div>
+          <label>Radius</label>
+          <select id="radiusMode">
+            <option value="fixed">Fixed</option>
+            <option value="free">Fit (free)</option>
+          </select>
+        </div>
+      </div>
+      <p class="note" id="radiusNote"></p>
+      <label class="inline"><input type="checkbox" id="robust"> Robust fit (reduces influence of outliers)</label>
+      <div class="row" style="margin-top:10px">
+        <button id="btnCalc" class="primary" disabled>Calculate</button>
+        <button id="btnExclFlagged" class="small" disabled>Exclude flagged</button>
+        <button id="btnInclAll" class="small" disabled>Include all</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <h2>Result <span class="right" id="resultStatus"></span></h2>
+      <div id="resultBody" class="placeholder">No result yet</div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2>3D view <span class="right muted">wobj0, mm – colour = residual</span></h2>
+      <div id="plot3d" class="plot"></div>
+    </section>
+    <section class="card">
+      <h2>Residuals <span class="right muted">click a bar to include / exclude a touch</span></h2>
+      <div id="plotRes" class="plot small"></div>
+    </section>
+    <section class="card">
+      <h2>Touches</h2>
+      <div class="table-wrap"><table id="touchTable"></table></div>
+    </section>
+    <section class="card">
+      <h2>History <span class="right"><button class="small" id="btnHistory">Refresh</button></span></h2>
+      <div id="plotTrend" class="plot small" style="display:none"></div>
+      <div class="table-wrap"><table id="historyTable"></table></div>
+    </section>
+  </div>
+</main>
+
+<script src="/vendor/plotly.min.js"></script>
+<script src="/static/common.js"></script>
+<script src="/static/calib.js"></script>
+</body>
+</html>

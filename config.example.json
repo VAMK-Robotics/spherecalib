@@ -1,0 +1,46 @@
+{
+  "controller": {
+    "ip": "192.168.125.1",
+    "http_port": 80,
+    "https_port": 443,
+    "use_https": true,
+    "verify_tls": false,
+    "username": "Default User",
+    "password": "robotics",
+    "timeout_s": 5.0
+  },
+  "rapid": {
+    "task": "T_ROB1",
+    "module": "CalibData",
+    "probe_array": "pProbe_A",
+    "tool0_array": "pTool0_A",
+    "tooldata_name": "tProbe",
+    "tooldata_module": "CalibData"
+  },
+  "sphere": {
+    "diameter_mm": 25.0,
+    "rod_diameter_mm": 10.0,
+    "probe_tip_diameter_mm": 2.0,
+    "approx_center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "known_center": null,
+    "effective_radius_mm": null
+  },
+  "fit": {
+    "outlier_threshold_sigma": 3.0,
+    "max_tcp_correction_mm": 5.0,
+    "approx_center_tolerance_mm": 20.0,
+    "max_param_sigma_mm": 0.05,
+    "max_rms_mm": 0.05,
+    "tcp_consistency_tolerance_mm": 0.05,
+    "rod_margin_mm": 0.5
+  },
+  "gui": {
+    "mode": "locate",
+    "radius_mode": "fixed",
+    "robust_loss": false
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SphereCalib – Settings</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>SphereCalib</h1>
+  <nav><a href="/">Calibration</a><a href="/settings" class="active">Settings</a></nav>
+  <span class="conn">Changes are saved automatically to config.json <span id="saved" class="saved"></span></span>
+</header>
+<main class="settings">
+
+  <section class="card">
+    <h2>Robot controller (RWS 2.0)</h2>
+    <div class="grid2">
+      <div><label>IP address</label><input type="text" data-path="controller.ip"></div>
+      <div>
+        <label>Protocol</label>
+        <select data-path="controller.use_https" data-type="bool">
+          <option value="true">HTTPS (OmniCore default)</option>
+          <option value="false">HTTP</option>
+        </select>
+      </div>
+      <div><label>HTTP port</label><input type="number" data-path="controller.http_port" min="1" max="65535"></div>
+      <div><label>HTTPS port</label><input type="number" data-path="controller.https_port" min="1" max="65535"></div>
+      <div><label>User name</label><input type="text" data-path="controller.username" autocomplete="off"></div>
+      <div><label>Password</label><input type="password" data-path="controller.password" autocomplete="new-password" id="pw"></div>
+      <div><label>Timeout (s)</label><input type="number" data-path="controller.timeout_s" min="0.5" step="0.5"></div>
+      <div>
+        <label>&nbsp;</label>
+        <label class="inline"><input type="checkbox" data-path="controller.verify_tls"> Verify TLS certificate</label>
+      </div>
+    </div>
+    <p class="note">OmniCore uses a self-signed certificate by default; leave verification off unless a trusted
+      certificate is installed. The application only reads data – it never writes to the controller.</p>
+    <div class="row">
+      <button id="btnTest" class="primary">Test connection</button>
+    </div>
+    <div id="testResult"></div>
+  </section>
+
+  <section class="card">
+    <h2>RAPID data</h2>
+    <div class="grid2">
+      <div><label>Task</label><input type="text" data-path="rapid.task"></div>
+      <div><label>Module (arrays)</label><input type="text" data-path="rapid.module"></div>
+      <div><label>Probe TCP array (robtarget)</label><input type="text" data-path="rapid.probe_array"></div>
+      <div><label>tool0 array (robtarget)</label><input type="text" data-path="rapid.tool0_array"></div>
+      <div><label>Probe tooldata name</label><input type="text" data-path="rapid.tooldata_name"></div>
+      <div><label>Tooldata module</label><input type="text" data-path="rapid.tooldata_module"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sphere and probe geometry</h2>
+    <div class="grid2">
+      <div><label>Sphere diameter (mm)</label><input type="number" data-path="sphere.diameter_mm" step="0.001"></div>
+      <div><label>Rod diameter (mm)</label><input type="number" data-path="sphere.rod_diameter_mm" step="0.1"></div>
+      <div><label>Stylus ball diameter (mm)</label><input type="number" data-path="sphere.probe_tip_diameter_mm" step="0.01"></div>
+      <div>
+        <label>Effective radius override (mm, empty = sphere + stylus radius)</label>
+        <input type="number" data-path="sphere.effective_radius_mm" data-nullable step="0.001">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Limits and thresholds</h2>
+    <div class="grid2">
+      <div><label>Outlier threshold (× robust σ)</label><input type="number" data-path="fit.outlier_threshold_sigma" step="0.5"></div>
+      <div><label>Max. RMS residual (mm)</label><input type="number" data-path="fit.max_rms_mm" step="0.005"></div>
+      <div><label>Max. parameter uncertainty 1σ (mm)</label><input type="number" data-path="fit.max_param_sigma_mm" step="0.005"></div>
+      <div><label>Max. TCP correction (mm)</label><input type="number" data-path="fit.max_tcp_correction_mm" step="0.5"></div>
+      <div><label>Tolerance around approximate centre (mm)</label><input type="number" data-path="fit.approx_center_tolerance_mm" step="1"></div>
+      <div><label>TCP consistency tolerance (mm)</label><input type="number" data-path="fit.tcp_consistency_tolerance_mm" step="0.01"></div>
+      <div><label>Rod clearance margin (mm)</label><input type="number" data-path="fit.rod_margin_mm" step="0.1"></div>
+    </div>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/settings.js"></script>
+</body>
+</html>
