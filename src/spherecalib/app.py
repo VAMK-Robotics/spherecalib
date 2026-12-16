@@ -122,9 +122,15 @@ def create_app(config_path: str | Path = "config.json", results_dir: str | Path 
 
     @app.get("/vendor/plotly.min.js", include_in_schema=False)
     def plotly_js():
-        import plotly
-        return FileResponse(Path(plotly.__file__).parent / "package_data" / "plotly.min.js",
-                            media_type="application/javascript")
+        # Frozen builds ship the file in static/vendor/ (copied at build time) so the
+        # whole plotly Python package does not need to be bundled.
+        vendored = STATIC_DIR / "vendor" / "plotly.min.js"
+        if vendored.exists():
+            path = vendored
+        else:
+            import plotly
+            path = Path(plotly.__file__).parent / "package_data" / "plotly.min.js"
+        return FileResponse(path, media_type="application/javascript")
 
     # -------------------------------------------------------------------- config
     @app.get("/api/config")

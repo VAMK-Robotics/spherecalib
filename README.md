@@ -41,6 +41,20 @@ credentials. Use `--host 0.0.0.0` only on a trusted network.
   chart, a point in the 3D view, or the checkbox in the table. *Save result* writes the run to
   `results/` (history with TCP trend).
 
+## Standalone Windows build
+
+To ship SphereCalib to PCs without Python, build a self-contained folder with PyInstaller:
+
+```
+powershell -ExecutionPolicy Bypass -File packaging\build.ps1
+```
+
+This produces `dist\SphereCalib\SphereCalib.exe` and `dist\SphereCalib-<version>-win64.zip`.
+Users unzip it anywhere and run `SphereCalib.exe`. A console window shows the server log, and
+closing it stops the app. The exe keeps `config.json` and `results\` next to itself, or in
+`%APPDATA%\SphereCalib` if that folder is not writable (e.g. under Program Files). If port 8000
+is taken, the next free port is used. Build on the oldest Windows version you need to support.
+
 ## Controller requirements
 
 * RWS must be reachable from the PC (WAN or MGMT port; enable RWS for that port in the OmniCore
